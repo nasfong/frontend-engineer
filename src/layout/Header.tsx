@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { AppBar, CardMedia, IconButton, Toolbar } from '@mui/material'
 import { Menu as MenuIcon } from '@mui/icons-material'
@@ -8,22 +8,19 @@ import { useToggleTheme } from '../hooks/useToggleTheme'
 
 export function Header() {
   const { menu, dispatch } = useToggleTheme()
-  const [open, setOpen] = useState(false)
 
-  const handleDrawerOpen = () => {
-    setOpen(!open)
+  const handleDrawerToggle = useCallback(() => {
     dispatch({ type: 'menu', payload: !menu })
-  }
+  }, [dispatch, menu])
 
   return (
     <AppBar position='fixed' color='inherit'>
       <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <IconButton
-          color="inherit"
-          aria-label="open drawer"
-          onClick={handleDrawerOpen}
-          edge="start"
-        // sx={{ mr: 2, ...(open && { display: 'none' }) }}
+          color='inherit'
+          aria-label='toggle navigation drawer'
+          onClick={handleDrawerToggle}
+          edge='start'
         >
           <MenuIcon />
         </IconButton>
@@ -32,7 +29,7 @@ export function Header() {
             component='img'
             sx={{ maxHeight: 50 }}
             image={LogoImage}
-            alt='Live from space album cover'
+            alt='Site logo'
           />
         </Link>
         <SwitchTheme />

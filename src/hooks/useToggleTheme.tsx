@@ -1,37 +1,46 @@
 import { PaletteMode } from '@mui/material'
-import { createContext, Dispatch, useContext, useReducer } from 'react'
+import { createContext, Dispatch, useContext, useMemo, useReducer } from 'react'
 
-interface State { mode: PaletteMode, menu: boolean }
+interface State {
+  mode: PaletteMode
+  menu: boolean
+}
+
 type Action =
-  | { type: 'mode', payload: PaletteMode }
-  | { type: 'menu', payload: boolean }
+  | { type: 'mode'; payload: PaletteMode }
+  | { type: 'menu'; payload: boolean }
 
-const ModeState = (): { mode: PaletteMode, menu: boolean, dispatch: Dispatch<Action> } => {
-  const [{ mode, menu }, dispatch] = useReducer((state: State, { type, payload }: Action) => {
-    switch (type) {
-      case 'mode':
-        return { ...state, mode: payload, }
-      case 'menu':
-        return { ...state, menu: payload, }
-      default:
-        return state
-    }
-  }, { mode: 'light', menu: false })
+const initialState: State = { mode: 'light', menu: false }
 
-  return { mode, menu, dispatch }
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case 'mode':
+      return { ...state, mode: action.payload }
+    case 'menu':
+      return { ...state, menu: action.payload }
+    default:
+      return state
+  }
 }
 
-const DataContext = createContext<ReturnType<typeof ModeState>>({} as ReturnType<typeof ModeState>)
-
-export const useToggleTheme = () => {
-  return useContext(DataContext)
+interface ThemeContextValue {
+  mode: PaletteMode
+  menu: boolean
+  dispatch: Dispatch<Action>
 }
+
+const DataContext = createContext<ThemeContextValue>({} as ThemeContextValue)
+
+export const useToggleTheme = () => useContext(DataContext)
 
 export const DataProvider = ({ children }: { children: React.ReactNode }) => {
+  const [{ mode, menu }, dispatch] = useReducer(reducer, initialState)
+
+  const value = useMemo(() => ({ mode, menu, dispatch }), [mode, menu])
+
   return (
-    <DataContext.Provider value={ModeState()}>
+    <DataContext.Provider value={value}>
       {children}
     </DataContext.Provider>
   )
 }
-

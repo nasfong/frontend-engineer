@@ -11,7 +11,7 @@ export const FollowItem = ({ follow, pageRef }: FollowItemProps) => {
     <Link
       href={`/${follow.login}`}
       display='flex'
-      justifyContent='start'
+      justifyContent='flex-start'
       alignItems='center'
       columnGap={2}
       sx={{ textDecoration: 'none' }}
@@ -22,7 +22,7 @@ export const FollowItem = ({ follow, pageRef }: FollowItemProps) => {
           component='img'
           sx={{ width: 50, height: 50, borderRadius: '50%' }}
           image={follow.avatar_url}
-          alt='Logo'
+          alt={`${follow.login}'s avatar`}
         />
       </Paper>
       <Typography variant='subtitle1' color='text.secondary' component='div' display='flex' justifyContent='space-between'>

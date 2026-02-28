@@ -7,7 +7,7 @@ function Notfound() {
       <CardMedia
         component='img'
         image={notfoundImage}
-        alt='Live from space album cover'
+        alt='Page not found illustration'
       />
       <Box fontSize={30} color='gray'>Page Not Found</Box>
       <Link href='/'>

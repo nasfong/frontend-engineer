@@ -1,17 +1,21 @@
-import { BrowserRouter } from 'react-router-dom'
-import Routes from './routes/Routes'
 import { Suspense } from 'react'
+import { BrowserRouter } from 'react-router-dom'
 import Loading from './components/Loading'
 import { DataProvider } from './hooks/useToggleTheme'
+import AppRoutes from './routes/Routes'
 
-const App: React.FC<{ basename: string }> = ({ basename }) => {
+interface AppProps {
+  basename: string
+}
+
+function App({ basename }: AppProps) {
   return (
     <Suspense fallback={<Loading />}>
       <BrowserRouter basename={basename}>
         <DataProvider>
-          <Routes />
+          <AppRoutes />
         </DataProvider>
-      </BrowserRouter >
+      </BrowserRouter>
     </Suspense>
   )
 }

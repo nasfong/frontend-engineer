@@ -24,7 +24,7 @@ export const UsersItem = ({ user }: UserItemProps) => {
               component='img'
               sx={{ width: 100, height: 100, borderRadius: 3 }}
               image={user.avatar_url}
-              alt='Live from space album cover'
+              alt={`${user.login}'s avatar`}
             />
           </Paper>
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'start' }}>

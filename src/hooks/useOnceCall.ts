@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const useOnceCall = (cb: any, condition = true) => {
+export function useOnceCall(cb: () => void, condition = true): void {
   const isCalledRef = useRef(false)
 
   useEffect(() => {

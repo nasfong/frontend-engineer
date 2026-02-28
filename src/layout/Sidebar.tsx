@@ -8,7 +8,7 @@ export function Sidebar() {
 
   const handleClose = useCallback(() => {
     dispatch({ type: 'menu', payload: false })
-  }, [])
+  }, [dispatch])
 
   return (
     <Drawer

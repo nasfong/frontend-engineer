@@ -10,14 +10,13 @@ export function SwitchTheme() {
 
   useLayoutEffect(() => {
     dispatch({ type: 'mode', payload: mode })
-  }, [mode])
+  }, [dispatch, mode])
+
   const handleMode = useCallback(() => {
     setMode(mode === 'dark' ? 'light' : 'dark')
-  }, [mode])
-  
-  
+  }, [mode, setMode])
+
   return (
-    <SwitchModeInput onChange={handleMode} checked={mode === 'light' ? false : true} />
+    <SwitchModeInput onChange={handleMode} checked={mode === 'dark'} />
   )
 }
-

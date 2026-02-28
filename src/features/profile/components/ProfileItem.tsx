@@ -33,7 +33,7 @@ export const ProfileItem = ({ user, handleFollow }: ProfileItemProps) => {
                 component='img'
                 sx={{ height: 100, width: 100, borderRadius: '50%', display: { xs: 'block', md: 'none' } }}
                 image={user?.avatar_url}
-                alt='Logo'
+                alt={user?.login ? `${user.login}'s avatar` : 'User avatar'}
               />
             </Paper>
           </Typography>
@@ -84,7 +84,7 @@ export const ProfileItem = ({ user, handleFollow }: ProfileItemProps) => {
           component='img'
           sx={{ height: 200, width: 200, borderRadius: '50%', display: { xs: 'none', md: 'block' } }}
           image={user?.avatar_url}
-          alt='Logo'
+          alt={user?.login ? `${user.login}'s avatar` : 'User avatar'}
         />
       </Paper>
 

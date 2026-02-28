@@ -7,35 +7,33 @@ const Users = lazy(() => import('../pages/Users'))
 const Profile = lazy(() => import('../pages/Profile'))
 const TodoList = lazy(() => import('../pages/TodoList'))
 
-const MainRoutes: RouteObject = {
+const mainRoutes: RouteObject = {
   path: '/',
   element: <MainLayout />,
   children: [
     {
-      path: '',
-      element: <Users />
+      index: true,
+      element: <Users />,
     },
     {
       path: ':id',
-      element: <Profile />
+      element: <Profile />,
     },
     {
       path: 'todo',
-      element: <TodoList />
+      element: <TodoList />,
     },
-
-    //Error
+    {
+      path: 'notfound/404',
+      element: <Notfound />,
+    },
     {
       path: '*',
-      element: <Navigate to="/notfound/404" replace />
+      element: <Navigate to='/notfound/404' replace />,
     },
-    {
-      path: '/notfound/404',
-      element: <Notfound />
-    },
-  ]
+  ],
 }
 
-export default function Routes() {
-  return useRoutes([MainRoutes])
+export default function AppRoutes() {
+  return useRoutes([mainRoutes])
 }

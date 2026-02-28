@@ -5,8 +5,8 @@ export function useSearch(data?: UsersType[]) {
   const [search, setSearch] = useState<string>('')
 
   const handleFilter = useMemo(
-    () => data?.filter(use => use.login.toLocaleLowerCase().includes(search.toLocaleLowerCase()))
-    , [data, search]) || []
+    () => data?.filter(user => user.login.toLowerCase().includes(search.toLowerCase())) ?? []
+    , [data, search])
 
   return [handleFilter, setSearch] as const
 }

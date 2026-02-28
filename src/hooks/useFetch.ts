@@ -6,55 +6,58 @@ interface State<T> {
   loading: boolean
   error?: Error
 }
+
 type Action<T> =
   | { type: 'loading' }
   | { type: 'fetched'; payload: T }
   | { type: 'error'; payload: Error }
   | { type: 'finally' }
 
-
-export function useFetch<T>(url: string | URL, id = '') {
-
-  const initialState = {
-    data: undefined,
-    loading: false,
-    error: undefined,
-  }
-
-  const reducer = (state: State<T>, action: Action<T>) => {
+function createReducer<T>() {
+  return (state: State<T>, action: Action<T>): State<T> => {
     switch (action.type) {
       case 'loading':
-        return { ...initialState, loading: true }
+        return { data: undefined, loading: true, error: undefined }
       case 'fetched':
-        return { ...initialState, data: action.payload }
+        return { data: action.payload, loading: false, error: undefined }
       case 'error':
-        return { ...initialState, error: action.payload }
+        return { data: undefined, loading: false, error: action.payload }
       case 'finally':
         return { ...state, loading: false }
       default:
         return state
     }
   }
+}
 
-  const [{ data, loading, error }, dispatch] = useReducer(reducer, initialState)
+const initialState = {
+  data: undefined,
+  loading: false,
+  error: undefined,
+}
 
-  //fetch data
+export function useFetch<T>(url: string | URL, id = '') {
+  const [{ data, loading, error }, dispatch] = useReducer(
+    createReducer<T>(),
+    initialState as State<T>,
+  )
+
   useEffect(() => {
     const controller = new AbortController()
     dispatch({ type: 'loading' })
     axios
-      .get(`${url}${id ? `/${id}` : id}`, {
+      .get(`${url}${id ? `/${id}` : ''}`, {
         signal: controller.signal,
-        params: { per_page: 100 }
+        params: { per_page: 100 },
       })
-      .then(res => {
-        dispatch({ type: 'fetched', payload: res.data })
+      .then(res => dispatch({ type: 'fetched', payload: res.data }))
+      .catch(error => {
+        if (axios.isCancel(error)) return
+        dispatch({ type: 'error', payload: error })
       })
-      .catch(error => dispatch({ type: 'error', payload: error }))
       .finally(() => dispatch({ type: 'finally' }))
-    return () => {
-      controller.abort()
-    }
+
+    return () => controller.abort()
   }, [url, id])
 
   return { data, loading, error }

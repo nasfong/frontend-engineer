@@ -9,11 +9,11 @@ import {
 import { useFollow } from '../features/profile/hooks/useFollow'
 import { useFetch } from '../hooks/useFetch'
 
-const page_api = '/users'
+const PROFILE_API = '/users'
 
 function Profile() {
   const { id } = useParams()
-  const { data, loading, error } = useFetch<ProfileType>(page_api, id)
+  const { data, loading, error } = useFetch<ProfileType>(PROFILE_API, id)
 
   const { handleFollow, ...rest } = useFollow()
 
